@@ -64,8 +64,8 @@ int tcmplxA_brmeta_init(struct tcmplxA_brmeta* b, size_t cap) {
 #ifndef NDEBUG
     {
       size_t i;
-      for (i = 0; i < b->cap; ++i)
-        b->lines[i] = NULL;
+      for (i = 0; i < cap; ++i)
+        ptr[i] = NULL;
     }
 #endif /*NDEBUG*/
     b->lines = ptr;
@@ -91,6 +91,11 @@ int tcmplxA_brmeta_ensure(struct tcmplxA_brmeta* b) {
     b->lines[i] = NULL;
 #endif /*NDEBUG*/
   }
+#ifndef NDEBUG
+  for (i = b->n; i < new_cap; ++i) {
+    ptr[i] = NULL;
+  }
+#endif /*NDEBUG*/
   tcmplxA_util_free(b->lines);
   b->lines = ptr;
   b->cap = new_cap;

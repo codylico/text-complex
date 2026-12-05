@@ -22,7 +22,7 @@ is C 89. In addition:
 - This library should support at least one form of emoji font encoding
   (likely COLR/CPAL).
 
-- The `text-complex-plus` library should support using font ensembles
+- The `text-complex` library should support using font ensembles
   within single text runs (for example, to handle missing glyphs from
   single fonts).
 
